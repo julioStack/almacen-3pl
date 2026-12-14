@@ -1,0 +1,1 @@
+"""API del almacén logístico."""
