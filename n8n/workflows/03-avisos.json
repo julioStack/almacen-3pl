@@ -1,0 +1,151 @@
+{
+  "id": "AlmacenAvisos001",
+  "name": "Almacén 3PL · Avisos de operación",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "* * * * *"
+            }
+          ]
+        }
+      },
+      "id": "3d012f6d-b3e5-4a02-9cc5-000000000301",
+      "name": "Cada minuto",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "GET",
+        "url": "http://api:8000/api/integrations/notifications",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "3d012f6d-b3e5-4a02-9cc5-000000000302",
+      "name": "Leer avisos pendientes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "AlmacenApiAuth01",
+          "name": "Almacén · API interna"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "Almacén 3PL <avisos@almacen.test>",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "3d012f6d-b3e5-4a02-9cc5-000000000303",
+      "name": "Enviar al buzón",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        440,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "AlmacenMailpit01",
+          "name": "Almacén · SMTP de demostración"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "POST",
+        "url": "={{ 'http://api:8000/api/integrations/notifications/' + $('Leer avisos pendientes').item.json.id + '/sent' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "3d012f6d-b3e5-4a02-9cc5-000000000304",
+      "name": "Confirmar envío",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "AlmacenApiAuth01",
+          "name": "Almacén · API interna"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Cada minuto": {
+      "main": [
+        [
+          {
+            "node": "Leer avisos pendientes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer avisos pendientes": {
+      "main": [
+        [
+          {
+            "node": "Enviar al buzón",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar al buzón": {
+      "main": [
+        [
+          {
+            "node": "Confirmar envío",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Panama",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "3d012f6d-b3e5-4a02-9cc5-000000000300",
+  "tags": []
+}
