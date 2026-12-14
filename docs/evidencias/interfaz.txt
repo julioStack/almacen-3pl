@@ -1,0 +1,4 @@
+Almacén 3PL | Verificación de interfaz
+La interfaz React se compiló con npm run build. Nginx nativo sirvió la compilación y reenvió la API a FastAPI con SQLite temporal.
+Interfaz OK · Chromium y Nginx nativo · inicio de sesión, corte, empaque, cita y retiro.
+Inventario 100→80, factura USD 18.00, descarga CSV, aislamiento de portales y vista móvil de 390 px.

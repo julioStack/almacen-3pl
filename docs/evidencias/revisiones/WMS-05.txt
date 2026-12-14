@@ -1,0 +1,37 @@
+The following changes since commit 2b1bb2a7ca50ab6a8736741bbd43c5f3240fd0b4:
+
+  merge(WMS-04): integrar qa/reglas-y-regresion tras revisión (2026-12-14 06:06:43 -0500)
+
+are available in the Git repository at:
+
+  . docs/sustentacion
+
+for you to fetch changes up to e5db064fe79a4c11769bc1e7ae0a0a80d5cc973d:
+
+  docs: completar especificaciones, diagramas y sustentación (2026-12-14 06:06:43 -0500)
+
+----------------------------------------------------------------
+Agente Codex | Presentación e integración (1):
+      docs: completar especificaciones, diagramas y sustentación
+
+ README.md                                          |  72 +++++++++++++++++++++
+ docs/conceptos-del-semestre.md                     |  24 +++++++
+ docs/cumplimiento-guia.md                          |  18 ++++++
+ docs/demo-presentacion.md                          |  37 +++++++++++
+ .../Diagrama_Arquitectura_Final_Almacen_3PL.pdf    | Bin 0 -> 32399 bytes
+ .../Proyecto_Final_Almacen_3PL_Julio_Gudino.pptx   | Bin 0 -> 2442750 bytes
+ specs/ai-log.md                                    |  16 +++++
+ specs/api.md                                       |  13 ++++
+ specs/architecture.md                              |  38 +++++++++++
+ specs/data-model.md                                |  29 +++++++++
+ 10 files changed, 247 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 docs/conceptos-del-semestre.md
+ create mode 100644 docs/cumplimiento-guia.md
+ create mode 100644 docs/demo-presentacion.md
+ create mode 100644 docs/diagramas/Diagrama_Arquitectura_Final_Almacen_3PL.pdf
+ create mode 100644 docs/presentacion/Proyecto_Final_Almacen_3PL_Julio_Gudino.pptx
+ create mode 100644 specs/ai-log.md
+ create mode 100644 specs/api.md
+ create mode 100644 specs/architecture.md
+ create mode 100644 specs/data-model.md

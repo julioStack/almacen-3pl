@@ -1,0 +1,45 @@
+The following changes since commit cea9df62bbc6883b47c4cdcfe508da2198b39d62:
+
+  spec: fijar alcance, contrato y criterios del proyecto (2026-12-13 22:44:01 -0500)
+
+are available in the Git repository at:
+
+  . feat/operacion-almacen
+
+for you to fetch changes up to eb8ed037a067508f1e6a7334129899ed6449f9f9:
+
+  feat: implementar operación de bodega y facturación (2026-12-14 06:06:43 -0500)
+
+----------------------------------------------------------------
+Agente Codex | Backend (1):
+      feat: implementar operación de bodega y facturación
+
+ .gitattributes           |   5 +
+ backend/.dockerignore    |   6 +
+ backend/Dockerfile       |  11 ++
+ backend/app/__init__.py  |   1 +
+ backend/app/database.py  |  57 ++++++++
+ backend/app/domain.py    | 360 +++++++++++++++++++++++++++++++++++++++++++++++
+ backend/app/main.py      | 262 ++++++++++++++++++++++++++++++++++
+ backend/app/models.py    | 191 +++++++++++++++++++++++++
+ backend/app/schemas.py   |  99 +++++++++++++
+ backend/app/security.py  |  58 ++++++++
+ backend/app/seed.py      |  57 ++++++++
+ backend/app/settings.py  |  38 +++++
+ backend/app/views.py     | 155 ++++++++++++++++++++
+ backend/requirements.txt |   5 +
+ 14 files changed, 1305 insertions(+)
+ create mode 100644 .gitattributes
+ create mode 100644 backend/.dockerignore
+ create mode 100644 backend/Dockerfile
+ create mode 100644 backend/app/__init__.py
+ create mode 100644 backend/app/database.py
+ create mode 100644 backend/app/domain.py
+ create mode 100644 backend/app/main.py
+ create mode 100644 backend/app/models.py
+ create mode 100644 backend/app/schemas.py
+ create mode 100644 backend/app/security.py
+ create mode 100644 backend/app/seed.py
+ create mode 100644 backend/app/settings.py
+ create mode 100644 backend/app/views.py
+ create mode 100644 backend/requirements.txt

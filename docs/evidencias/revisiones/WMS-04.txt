@@ -1,0 +1,35 @@
+The following changes since commit 809dec056031865fbdd65ff67127e957b7414e77:
+
+  merge(WMS-03): integrar feat/automatizacion-mcp tras revisión (2026-12-14 06:06:43 -0500)
+
+are available in the Git repository at:
+
+  . qa/reglas-y-regresion
+
+for you to fetch changes up to 609497c1c06e40bde0fe56767f54a78662486e0e:
+
+  test: cubrir reglas, aislamiento y transacciones concurrentes (2026-12-14 06:06:43 -0500)
+
+----------------------------------------------------------------
+Agente Codex | QA (1):
+      test: cubrir reglas, aislamiento y transacciones concurrentes
+
+ .github/workflows/qa.yml        |  45 ++++
+ skills/qa-almacen/SKILL.md      |  13 ++
+ tests/README.md                 |  52 +++++
+ tests/resultados-postgresql.txt |  34 +++
+ tests/resultados-sintaxis.txt   |  29 +++
+ tests/resultados-sqlite.txt     |  33 +++
+ tests/revision-qa.md            |  31 +++
+ tests/test_domain.py            |  27 +++
+ tests/test_warehouse_api.py     | 450 ++++++++++++++++++++++++++++++++++++++++
+ 9 files changed, 714 insertions(+)
+ create mode 100644 .github/workflows/qa.yml
+ create mode 100644 skills/qa-almacen/SKILL.md
+ create mode 100644 tests/README.md
+ create mode 100644 tests/resultados-postgresql.txt
+ create mode 100644 tests/resultados-sintaxis.txt
+ create mode 100644 tests/resultados-sqlite.txt
+ create mode 100644 tests/revision-qa.md
+ create mode 100644 tests/test_domain.py
+ create mode 100644 tests/test_warehouse_api.py

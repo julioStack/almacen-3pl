@@ -1,0 +1,43 @@
+The following changes since commit c9f368ff63b506046d9fa2d2c0beaf5ff78d0515:
+
+  merge(WMS-01): integrar feat/operacion-almacen tras revisión (2026-12-14 06:06:43 -0500)
+
+are available in the Git repository at:
+
+  . feat/panel-portal
+
+for you to fetch changes up to e37be6961d13fafb54e104400a8f8ec817abba93:
+
+  feat: crear panel de bodega y portal por cliente (2026-12-14 06:06:43 -0500)
+
+----------------------------------------------------------------
+Agente Codex | Frontend (1):
+      feat: crear panel de bodega y portal por cliente
+
+ frontend/.dockerignore      |   4 +
+ frontend/Dockerfile         |  11 +
+ frontend/index.html         |  13 +
+ frontend/nginx.conf         |  40 ++
+ frontend/package-lock.json  | 906 ++++++++++++++++++++++++++++++++++++++++++++
+ frontend/package.json       |  19 +
+ frontend/src/components.jsx | 131 +++++++
+ frontend/src/lib.js         | 115 ++++++
+ frontend/src/main.jsx       | 288 ++++++++++++++
+ frontend/src/operations.jsx | 351 +++++++++++++++++
+ frontend/src/screens.jsx    | 222 +++++++++++
+ frontend/src/styles.css     | 370 ++++++++++++++++++
+ frontend/vite.config.js     |  11 +
+ 13 files changed, 2481 insertions(+)
+ create mode 100644 frontend/.dockerignore
+ create mode 100644 frontend/Dockerfile
+ create mode 100644 frontend/index.html
+ create mode 100644 frontend/nginx.conf
+ create mode 100644 frontend/package-lock.json
+ create mode 100644 frontend/package.json
+ create mode 100644 frontend/src/components.jsx
+ create mode 100644 frontend/src/lib.js
+ create mode 100644 frontend/src/main.jsx
+ create mode 100644 frontend/src/operations.jsx
+ create mode 100644 frontend/src/screens.jsx
+ create mode 100644 frontend/src/styles.css
+ create mode 100644 frontend/vite.config.js

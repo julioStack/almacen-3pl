@@ -1,0 +1,11 @@
+Almacén 3PL | Integraciones verificadas en procesos locales
+Prueba con n8n 2.49.9, PostgreSQL 18.7, FastAPI y Mailpit.
+PostgreSQL OK · dos bases y permisos aislados
+n8n 2.49.9 OK · 3 flujos publicados, 2 credenciales y bootstrap idempotente
+Webhook real OK · HTTP 201, 200, 409 y 401; una sola orden persistida
+Corte real OK · disparador acelerado para la prueba; n8n solicitó el corte y el pedido pasó a preparación
+SMTP real OK · Mailpit recibió aviso de empaque y n8n confirmó su envío a la API
+MCP stdio OK · tres herramientas, lectura de reglas, prompt y aislamiento por cliente
+Horario que se entrega: 15:00 en America/Panama. El ensayo aceleró solo la copia local de los disparadores.
+Docker Compose v2.40.3: config --quiet completó con código 0.
+Compose requiere Docker Engine. La ejecución de este registro usa procesos nativos de verificación.
