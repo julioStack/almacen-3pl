@@ -1,0 +1,127 @@
+name: almacen-3pl
+
+x-n8n-env: &n8n-env
+  DB_TYPE: postgresdb
+  DB_POSTGRESDB_HOST: db
+  DB_POSTGRESDB_PORT: "5432"
+  DB_POSTGRESDB_DATABASE: automatizacion
+  DB_POSTGRESDB_USER: almacen_n8n
+  DB_POSTGRESDB_PASSWORD: ${N8N_DB_PASSWORD:-n8n-demo-db-local}
+  DB_POSTGRESDB_SCHEMA: public
+  TZ: America/Panama
+  GENERIC_TIMEZONE: America/Panama
+  N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-clave-de-cifrado-n8n-exclusiva-de-demo-local}
+  N8N_HOST: localhost
+  N8N_PROTOCOL: http
+  N8N_PORT: "5678"
+  N8N_EDITOR_BASE_URL: http://localhost:${N8N_PORT:-5678}
+  N8N_WEBHOOK_URL: http://localhost:${WEB_PORT:-8080}/
+  N8N_PROXY_HOPS: "1"
+  N8N_WORKFLOW_PUBLICATION_OUTBOX_POLL_INTERVAL_MS: "1000"
+  N8N_SECURE_COOKIE: "false"
+  N8N_DIAGNOSTICS_ENABLED: "false"
+  N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+  N8N_TEMPLATES_ENABLED: "false"
+  N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres-demo-local}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-app-demo-db-local}
+      N8N_DB_PASSWORD: ${N8N_DB_PASSWORD:-n8n-demo-db-local}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, postgres]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: ${APP_DATABASE_URL:-postgresql+psycopg://almacen_app:${APP_DB_PASSWORD:-app-demo-db-local}@db:5432/almacen}
+      TZ: America/Panama
+      DEMO_SEED: ${DEMO_SEED:-1}
+      SESSION_SECRET: ${SESSION_SECRET:-sesion-del-almacen-3pl-solo-demo-local}
+      AUTOMATION_KEY: ${AUTOMATION_KEY:-demo-automatizacion-local}
+      SELLER_KEY_ANDINA: ${SELLER_KEY_ANDINA:-demo-venta-andina-local}
+      SELLER_KEY_ISTMO: ${SELLER_KEY_ISTMO:-demo-venta-istmo-local}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=2).close()"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  n8n-init:
+    image: docker.n8n.io/n8nio/n8n:2.49.9
+    init: true
+    entrypoint: [/bin/sh, /bootstrap/import.sh]
+    environment:
+      <<: *n8n-env
+      AUTOMATION_KEY: ${AUTOMATION_KEY:-demo-automatizacion-local}
+      ALMACEN_SMTP_HOST: mailpit
+      ALMACEN_SMTP_PORT: "1025"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/bootstrap:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.49.9
+    environment: *n8n-env
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      n8n-init:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:5678/healthz/readiness').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 4s
+      retries: 25
+
+  mailpit:
+    image: axllent/mailpit:v1.27.11
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+    environment:
+      MP_MAX_MESSAGES: "100"
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+      n8n:
+        condition: service_healthy
+
+volumes:
+  pg_data:
+  n8n_data:

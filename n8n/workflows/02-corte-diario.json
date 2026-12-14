@@ -1,0 +1,77 @@
+{
+  "id": "AlmacenCorte0001",
+  "name": "Almacén 3PL · Corte diario",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 15 * * *"
+            }
+          ]
+        }
+      },
+      "id": "3d012f6d-b3e5-4a02-9cc5-000000000201",
+      "name": "Corte 15:00 Panamá",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "POST",
+        "url": "http://api:8000/api/integrations/cuts/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "3d012f6d-b3e5-4a02-9cc5-000000000202",
+      "name": "Ejecutar corte",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "AlmacenApiAuth01",
+          "name": "Almacén · API interna"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Corte 15:00 Panamá": {
+      "main": [
+        [
+          {
+            "node": "Ejecutar corte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Panama",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "3d012f6d-b3e5-4a02-9cc5-000000000200",
+  "tags": []
+}

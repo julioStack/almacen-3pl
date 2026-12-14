@@ -1,0 +1,111 @@
+{
+  "id": "AlmacenPedidos01",
+  "name": "Almacén 3PL · Pedido del vendedor",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pedidos",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "3d012f6d-b3e5-4a02-9cc5-000000000101",
+      "name": "Pedido del vendedor",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "3d012f6d-b3e5-4a02-9cc5-000000000111"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/api/integrations/orders",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Seller-Key",
+              "value": "={{ $json.headers['x-seller-key'] || '' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "3d012f6d-b3e5-4a02-9cc5-000000000102",
+      "name": "Registrar en la API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.statusCode ? $json.body : { detail: 'Servicio de pedidos no disponible' } }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode || 502 }}"
+        }
+      },
+      "id": "3d012f6d-b3e5-4a02-9cc5-000000000103",
+      "name": "Devolver resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Pedido del vendedor": {
+      "main": [
+        [
+          {
+            "node": "Registrar en la API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar en la API": {
+      "main": [
+        [
+          {
+            "node": "Devolver resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Panama",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "versionId": "3d012f6d-b3e5-4a02-9cc5-000000000100",
+  "tags": []
+}
