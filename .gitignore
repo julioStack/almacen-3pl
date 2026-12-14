@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+.pytest_cache/
+.coverage
+playwright-report/
+test-results/
+.DS_Store
