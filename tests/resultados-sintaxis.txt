@@ -1,0 +1,29 @@
+Almacén 3PL | Comprobación de sintaxis Python
+$ python check_syntax.py backend/app/__init__.py
+OK: sintaxis válida en backend/app/__init__.py
+$ python check_syntax.py backend/app/database.py
+OK: sintaxis válida en backend/app/database.py
+$ python check_syntax.py backend/app/domain.py
+OK: sintaxis válida en backend/app/domain.py
+$ python check_syntax.py backend/app/main.py
+OK: sintaxis válida en backend/app/main.py
+$ python check_syntax.py backend/app/models.py
+OK: sintaxis válida en backend/app/models.py
+$ python check_syntax.py backend/app/schemas.py
+OK: sintaxis válida en backend/app/schemas.py
+$ python check_syntax.py backend/app/security.py
+OK: sintaxis válida en backend/app/security.py
+$ python check_syntax.py backend/app/seed.py
+OK: sintaxis válida en backend/app/seed.py
+$ python check_syntax.py backend/app/settings.py
+OK: sintaxis válida en backend/app/settings.py
+$ python check_syntax.py backend/app/views.py
+OK: sintaxis válida en backend/app/views.py
+$ python check_syntax.py mcp_almacen/server.py
+OK: sintaxis válida en mcp_almacen/server.py
+$ python check_syntax.py scripts/integraciones/validar_mcp.py
+OK: sintaxis válida en scripts/integraciones/validar_mcp.py
+$ python check_syntax.py tests/test_domain.py
+OK: sintaxis válida en tests/test_domain.py
+$ python check_syntax.py tests/test_warehouse_api.py
+OK: sintaxis válida en tests/test_warehouse_api.py
